@@ -167,6 +167,19 @@
             </div>
         </div>
     </section>
+    
+    <!-- Supporter Wall / Donor Review Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-4xl font-extrabold text-center text-gray-900 mb-4">Our Supporter Wall</h3>
+            <p class="text-center text-xl text-indigo-600 font-semibold mb-12">Thank you from the bottom of my heart! Your generosity is the final push I need.</p>
+            
+            <div id="donorWallContainer" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Donor cards will be inserted here by JavaScript -->
+            </div>
+
+        </div>
+    </section>
 
     <!-- CTA Footer -->
     <section class="py-16 bg-indigo-600 text-white">
@@ -242,8 +255,38 @@
     </div>
 
     <script>
+        // Mock data for the Donor Wall
+        const donorsData = [
+            // Added the family contribution (KSH 100,000) as the largest initial investment.
+            { name: "My Lovely Family & Personal Contribution", amount: 100000 },
+            { name: "Milton oronje.", amount: 500 },
+
+        ];
+
+        // Function to render the donor list
+        function renderDonorWall() {
+            const container = document.getElementById('donorWallContainer');
+            if (!container) return;
+
+            // Sort by amount (highest first) for impact
+            const sortedDonors = donorsData.sort((a, b) => b.amount - a.amount);
+
+            let htmlContent = sortedDonors.map(donor => `
+                <div class="bg-gray-50 p-5 rounded-xl shadow-md border border-gray-200 hover:bg-gray-100 transition duration-150">
+                    <p class="text-lg font-bold text-indigo-600 truncate">${donor.name}</p>
+                    <p class="text-xl font-extrabold text-gray-800 mt-1">KSH ${donor.amount.toLocaleString('en-KE')}</p>
+                    <p class="text-sm text-gray-500 mt-2 italic">A massive thank you!</p>
+                </div>
+            `).join('');
+
+            container.innerHTML = htmlContent;
+        }
+
         // Initialize Lucide Icons
         lucide.createIcons();
+        
+        // Render the donor wall immediately
+        renderDonorWall();
 
         // Modal Logic
         const modal = document.getElementById('paymentModal');
